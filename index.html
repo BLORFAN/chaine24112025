@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrôle Interactif - Chaînes d'Énergie et d'Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin: 0;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+        }
+        .login-section {
+            text-align: center;
+            padding: 40px;
+            background-color: #e8f4fc;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .student-login {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .teacher-access {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .exercise {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            display: none;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #e9e9e9;
+        }
+        select {
+            width: 100%;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+        .chain {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+        }
+        .chain-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            margin: 0 5px;
+            border: 1px solid #3498db;
+            border-radius: 5px;
+            background-color: #e8f4fc;
+        }
+        .chain-arrow {
+            align-self: center;
+            font-size: 20px;
+            color: #3498db;
+        }
+        .btn {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .btn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .correct {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .score {
+            text-align: center;
+            font-size: 24px;
+            margin: 20px 0;
+        }
+        .teacher-signature {
+            text-align: center;
+            margin-top: 30px;
+            font-style: italic;
+            color: #7f8c8d;
+            display: none;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        .access-denied {
+            color: #e74c3c;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .welcome-message {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        input[type="text"], input[type="password"] {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+        }
+        .already-submitted {
+            text-align: center;
+            padding: 20px;
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            margin: 20px 0;
+            display: none;
+        }
+        .reset-section {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        /* Styles pour la protection anti-triche */
+        .cheat-alert {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: white;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+        .cheat-alert h2 {
+            color: #e74c3c;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .cheat-alert p {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            max-width: 600px;
+        }
+        .warning-count {
+            font-size: 1.5em;
+            color: #f39c12;
+            margin: 20px 0;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-alert {
+                visibility: visible;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: white;
+                color: black;
+                font-size: 24px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Contrôle Interactif - Chaînes d'Énergie et d'Information</h1>
+        </div>
+        
+        <div id="loginSection" class="login-section">
+            <h2>Authentification</h2>
+            <p>Veuillez vous identifier pour accéder au contrôle</p>
+            
+            <div class="student-login">
+                <label for="studentCodeInput">Code personnel :</label>
+                <input type="text" id="studentCodeInput" placeholder="Entrez votre code">
+                <button id="studentLoginBtn" class="btn">Accéder au contrôle</button>
+                <div id="studentLoginMessage" class="access-denied"></div>
+            </div>
+            
+            <div class="teacher-access">
+                <label for="teacherPassword">Mot de passe enseignant :</label>
+                <input type="password" id="teacherPassword" placeholder="Mot de passe">
+                <button id="teacherLoginBtn">Accès correction</button>
+            </div>
+            <div id="teacherAccessMessage" class="access-denied"></div>
+        </div>
+        
+        <div id="alreadySubmitted" class="already-submitted">
+            <h3>Évaluation déjà soumise</h3>
+            <p>Vous avez déjà soumis cette évaluation. Vous ne pouvez pas la repasser sans autorisation de l'enseignant.</p>
+            <div id="previousScore"></div>
+        </div>
+        
+        <div id="welcomeMessage" class="welcome-message" style="display: none;"></div>
+        
+        <div class="exercise" id="ex1">
+            <h2>Exercice 1 : Le lampadaire automatique (4 points)</h2>
+            <p>Certains lampadaires s'allument automatiquement au crépuscule et s'éteignent à l'aube.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fonction principale (À quoi sert cet objet ?)</th>
+                        <th>Fonctions techniques</th>
+                        <th>Blocs fonctionnels</th>
+                        <th>Solutions techniques</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <select id="ex1-fp1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Mesurer la luminosité">Mesurer la luminosité</option>
+                                <option value="Traiter l'information">Traiter l'information</option>
+                                <option value="Communiquer l'information">Communiquer l'information</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Éclairer l'espace">Éclairer l'espace</option>
+                            </select>
+                        </td>
+                        <td>Acquérir</td>
+                        <td>
+                            <select id="ex1-bf1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                                <option value="Interface">Interface</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Actionneur">Actionneur</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex1-st1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Photorésistance">Photorésistance</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Affichage LED">Affichage LED</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Ampoule">Ampoule</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex1-fp2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Mesurer la luminosité">Mesurer la luminosité</option>
+                                <option value="Traiter l'information">Traiter l'information</option>
+                                <option value="Communiquer l'information">Communiquer l'information</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Éclairer l'espace">Éclairer l'espace</option>
+                            </select>
+                        </td>
+                        <td>Traiter</td>
+                        <td>
+                            <select id="ex1-bf2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                                <option value="Interface">Interface</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Actionneur">Actionneur</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex1-st2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Photorésistance">Photorésistance</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Affichage LED">Affichage LED</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Ampoule">Ampoule</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex1-fp3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Mesurer la luminosité">Mesurer la luminosité</option>
+                                <option value="Traiter l'information">Traiter l'information</option>
+                                <option value="Communiquer l'information">Communiquer l'information</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Éclairer l'espace">Éclairer l'espace</option>
+                            </select>
+                        </td>
+                        <td>Communiquer</td>
+                        <td>
+                            <select id="ex1-bf3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                                <option value="Interface">Interface</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Actionneur">Actionneur</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex1-st3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Photorésistance">Photorésistance</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Affichage LED">Affichage LED</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Ampoule">Ampoule</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex1-fp4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Mesurer la luminosité">Mesurer la luminosité</option>
+                                <option value="Traiter l'information">Traiter l'information</option>
+                                <option value="Communiquer l'information">Communiquer l'information</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Éclairer l'espace">Éclairer l'espace</option>
+                            </select>
+                        </td>
+                        <td>Alimenter</td>
+                        <td>
+                            <select id="ex1-bf4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                                <option value="Interface">Interface</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Actionneur">Actionneur</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex1-st4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Photorésistance">Photorésistance</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Affichage LED">Affichage LED</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Ampoule">Ampoule</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex1-fp5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Mesurer la luminosité">Mesurer la luminosité</option>
+                                <option value="Traiter l'information">Traiter l'information</option>
+                                <option value="Communiquer l'information">Communiquer l'information</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Éclairer l'espace">Éclairer l'espace</option>
+                            </select>
+                        </td>
+                        <td>Éclairer</td>
+                        <td>
+                            <select id="ex1-bf5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                                <option value="Interface">Interface</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Actionneur">Actionneur</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex1-st5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Photorésistance">Photorésistance</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Affichage LED">Affichage LED</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Ampoule">Ampoule</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Chaîne d'information du lampadaire automatique</h3>
+            <div class="chain">
+                <div class="chain-item">
+                    <select id="ex1-chain1">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Acquérir">Acquérir</option>
+                        <option value="Traiter">Traiter</option>
+                        <option value="Communiquer">Communiquer</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex1-chain2">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Acquérir">Acquérir</option>
+                        <option value="Traiter">Traiter</option>
+                        <option value="Communiquer">Communiquer</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex1-chain3">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Acquérir">Acquérir</option>
+                        <option value="Traiter">Traiter</option>
+                        <option value="Communiquer">Communiquer</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex1-chain4">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Acquérir">Acquérir</option>
+                        <option value="Traiter">Traiter</option>
+                        <option value="Communiquer">Communiquer</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex1-chain5">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Information pour l'utilisateur">Information pour l'utilisateur</option>
+                        <option value="Ordre à la chaîne d'énergie">Ordre à la chaîne d'énergie</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="exercise" id="ex2">
+            <h2>Exercice 2 : Le chauffage automatique (4 points)</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fonction principale (À quoi sert cet objet ?)</th>
+                        <th>Fonctions techniques</th>
+                        <th>Blocs fonctionnels</th>
+                        <th>Solutions techniques</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <select id="ex2-fp1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Mesurer la température">Mesurer la température</option>
+                                <option value="Traiter l'information">Traiter l'information</option>
+                                <option value="Communiquer l'information">Communiquer l'information</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Chauffer une pièce">Chauffer une pièce</option>
+                            </select>
+                        </td>
+                        <td>Acquérir</td>
+                        <td>
+                            <select id="ex2-bf1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                                <option value="Interface">Interface</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Actionneur">Actionneur</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex2-st1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Thermomètre">Thermomètre</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Affichage">Affichage</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Résistance chauffante">Résistance chauffante</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex2-fp2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Mesurer la température">Mesurer la température</option>
+                                <option value="Traiter l'information">Traiter l'information</option>
+                                <option value="Communiquer l'information">Communiquer l'information</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Chauffer une pièce">Chauffer une pièce</option>
+                            </select>
+                        </td>
+                        <td>Traiter</td>
+                        <td>
+                            <select id="ex2-bf2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                                <option value="Interface">Interface</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Actionneur">Actionneur</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex2-st2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Thermomètre">Thermomètre</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Affichage">Affichage</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Résistance chauffante">Résistance chauffante</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex2-fp3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Mesurer la température">Mesurer la température</option>
+                                <option value="Traiter l'information">Traiter l'information</option>
+                                <option value="Communiquer l'information">Communiquer l'information</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Chauffer une pièce">Chauffer une pièce</option>
+                            </select>
+                        </td>
+                        <td>Communiquer</td>
+                        <td>
+                            <select id="ex2-bf3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                                <option value="Interface">Interface</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Actionneur">Actionneur</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex2-st3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Thermomètre">Thermomètre</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Affichage">Affichage</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Résistance chauffante">Résistance chauffante</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex2-fp4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Mesurer la température">Mesurer la température</option>
+                                <option value="Traiter l'information">Traiter l'information</option>
+                                <option value="Communiquer l'information">Communiquer l'information</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Chauffer une pièce">Chauffer une pièce</option>
+                            </select>
+                        </td>
+                        <td>Alimenter</td>
+                        <td>
+                            <select id="ex2-bf4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                                <option value="Interface">Interface</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Actionneur">Actionneur</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex2-st4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Thermomètre">Thermomètre</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Affichage">Affichage</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Résistance chauffante">Résistance chauffante</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex2-fp5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Mesurer la température">Mesurer la température</option>
+                                <option value="Traiter l'information">Traiter l'information</option>
+                                <option value="Communiquer l'information">Communiquer l'information</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Chauffer une pièce">Chauffer une pièce</option>
+                            </select>
+                        </td>
+                        <td>Chauffer</td>
+                        <td>
+                            <select id="ex2-bf5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                                <option value="Interface">Interface</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Actionneur">Actionneur</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex2-st5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Thermomètre">Thermomètre</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Affichage">Affichage</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Résistance chauffante">Résistance chauffante</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Chaîne d'information d'un chauffage électrique</h3>
+            <div class="chain">
+                <div class="chain-item">
+                    <select id="ex2-chain1">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Acquérir">Acquérir</option>
+                        <option value="Traiter">Traiter</option>
+                        <option value="Communiquer">Communiquer</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex2-chain2">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Acquérir">Acquérir</option>
+                        <option value="Traiter">Traiter</option>
+                        <option value="Communiquer">Communiquer</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex2-chain3">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Acquérir">Acquérir</option>
+                        <option value="Traiter">Traiter</option>
+                        <option value="Communiquer">Communiquer</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex2-chain4">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Acquérir">Acquérir</option>
+                        <option value="Traiter">Traiter</option>
+                        <option value="Communiquer">Communiquer</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex2-chain5">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Affichage de la température">Affichage de la température</option>
+                        <option value="Ordre à la chaîne d'énergie">Ordre à la chaîne d'énergie</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="exercise" id="ex3">
+            <h2>Exercice 3 : Le volet roulant électrique (4 points)</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fonction principale (À quoi sert cet objet ?)</th>
+                        <th>Fonctions techniques</th>
+                        <th>Blocs fonctionnels</th>
+                        <th>Solutions techniques</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <select id="ex3-fp1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                                <option value="Convertir l'énergie">Convertir l'énergie</option>
+                                <option value="Transmettre l'énergie">Transmettre l'énergie</option>
+                                <option value="Obscurcir la pièce">Obscurcir la pièce</option>
+                            </select>
+                        </td>
+                        <td>Alimenter</td>
+                        <td>
+                            <select id="ex3-bf1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Transmission">Transmission</option>
+                                <option value="Mécanisme">Mécanisme</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex3-st1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Contacteur">Contacteur</option>
+                                <option value="Moteur électrique">Moteur électrique</option>
+                                <option value="Engrenages">Engrenages</option>
+                                <option value="Volet">Volet</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex3-fp2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                                <option value="Convertir l'énergie">Convertir l'énergie</option>
+                                <option value="Transmettre l'énergie">Transmettre l'énergie</option>
+                                <option value="Obscurcir la pièce">Obscurcir la pièce</option>
+                            </select>
+                        </td>
+                        <td>Distribuer</td>
+                        <td>
+                            <select id="ex3-bf2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Transmission">Transmission</option>
+                                <option value="Mécanisme">Mécanisme</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex3-st2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Contacteur">Contacteur</option>
+                                <option value="Moteur électrique">Moteur électrique</option>
+                                <option value="Engrenages">Engrenages</option>
+                                <option value="Volet">Volet</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex3-fp3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                                <option value="Convertir l'énergie">Convertir l'énergie</option>
+                                <option value="Transmettre l'énergie">Transmettre l'énergie</option>
+                                <option value="Obscurcir la pièce">Obscurcir la pièce</option>
+                            </select>
+                        </td>
+                        <td>Convertir</td>
+                        <td>
+                            <select id="ex3-bf3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Transmission">Transmission</option>
+                                <option value="Mécanisme">Mécanisme</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex3-st3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Contacteur">Contacteur</option>
+                                <option value="Moteur électrique">Moteur électrique</option>
+                                <option value="Engrenages">Engrenages</option>
+                                <option value="Volet">Volet</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex3-fp4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                                <option value="Convertir l'énergie">Convertir l'énergie</option>
+                                <option value="Transmettre l'énergie">Transmettre l'énergie</option>
+                                <option value="Obscurcir la pièce">Obscurcir la pièce</option>
+                            </select>
+                        </td>
+                        <td>Transmettre</td>
+                        <td>
+                            <select id="ex3-bf4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Transmission">Transmission</option>
+                                <option value="Mécanisme">Mécanisme</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex3-st4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Contacteur">Contacteur</option>
+                                <option value="Moteur électrique">Moteur électrique</option>
+                                <option value="Engrenages">Engrenages</option>
+                                <option value="Volet">Volet</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex3-fp5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                                <option value="Convertir l'énergie">Convertir l'énergie</option>
+                                <option value="Transmettre l'énergie">Transmettre l'énergie</option>
+                                <option value="Obscurcir la pièce">Obscurcir la pièce</option>
+                            </select>
+                        </td>
+                        <td>Obscurcir</td>
+                        <td>
+                            <select id="ex3-bf5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Transmission">Transmission</option>
+                                <option value="Mécanisme">Mécanisme</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex3-st5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Contacteur">Contacteur</option>
+                                <option value="Moteur électrique">Moteur électrique</option>
+                                <option value="Engrenages">Engrenages</option>
+                                <option value="Volet">Volet</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Chaîne d'énergie du volet roulant électrique</h3>
+            <div class="chain">
+                <div class="chain-item">Energie d'entrée 220V</div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex3-chain1">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Alimenter">Alimenter</option>
+                        <option value="Distribuer">Distribuer</option>
+                        <option value="Convertir">Convertir</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex3-chain2">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Alimenter">Alimenter</option>
+                        <option value="Distribuer">Distribuer</option>
+                        <option value="Convertir">Convertir</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex3-chain3">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Alimenter">Alimenter</option>
+                        <option value="Distribuer">Distribuer</option>
+                        <option value="Convertir">Convertir</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex3-chain4">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Alimenter">Alimenter</option>
+                        <option value="Distribuer">Distribuer</option>
+                        <option value="Convertir">Convertir</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">Ouverture et fermeture du volet</div>
+            </div>
+        </div>
+        
+        <div class="exercise" id="ex4">
+            <h2>Exercice 4 : Borne escamotable (4 points)</h2>
+            <p>La borne escamotable se lève pour bloquer le passage.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fonction principale (À quoi sert cet objet ?)</th>
+                        <th>Fonctions techniques</th>
+                        <th>Blocs fonctionnels</th>
+                        <th>Solutions techniques</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <select id="ex4-fp1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                                <option value="Convertir l'énergie">Convertir l'énergie</option>
+                                <option value="Transmettre l'énergie">Transmettre l'énergie</option>
+                                <option value="Bloquer le passage">Bloquer le passage</option>
+                            </select>
+                        </td>
+                        <td>Alimenter</td>
+                        <td>
+                            <select id="ex4-bf1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Transmission">Transmission</option>
+                                <option value="Mécanisme">Mécanisme</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex4-st1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Réseau électrique">Réseau électrique</option>
+                                <option value="Contacteur">Contacteur</option>
+                                <option value="Moteur électrique">Moteur électrique</option>
+                                <option value="Vérin">Vérin</option>
+                                <option value="Borne">Borne</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex4-fp2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                                <option value="Convertir l'énergie">Convertir l'énergie</option>
+                                <option value="Transmettre l'énergie">Transmettre l'énergie</option>
+                                <option value="Bloquer le passage">Bloquer le passage</option>
+                            </select>
+                        </td>
+                        <td>Distribuer</td>
+                        <td>
+                            <select id="ex4-bf2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Transmission">Transmission</option>
+                                <option value="Mécanisme">Mécanisme</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex4-st2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Réseau électrique">Réseau électrique</option>
+                                <option value="Contacteur">Contacteur</option>
+                                <option value="Moteur électrique">Moteur électrique</option>
+                                <option value="Vérin">Vérin</option>
+                                <option value="Borne">Borne</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex4-fp3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                                <option value="Convertir l'énergie">Convertir l'énergie</option>
+                                <option value="Transmettre l'énergie">Transmettre l'énergie</option>
+                                <option value="Bloquer le passage">Bloquer le passage</option>
+                            </select>
+                        </td>
+                        <td>Convertir</td>
+                        <td>
+                            <select id="ex4-bf3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Transmission">Transmission</option>
+                                <option value="Mécanisme">Mécanisme</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex4-st3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Réseau électrique">Réseau électrique</option>
+                                <option value="Contacteur">Contacteur</option>
+                                <option value="Moteur électrique">Moteur électrique</option>
+                                <option value="Vérin">Vérin</option>
+                                <option value="Borne">Borne</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex4-fp4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                                <option value="Convertir l'énergie">Convertir l'énergie</option>
+                                <option value="Transmettre l'énergie">Transmettre l'énergie</option>
+                                <option value="Bloquer le passage">Bloquer le passage</option>
+                            </select>
+                        </td>
+                        <td>Transmettre</td>
+                        <td>
+                            <select id="ex4-bf4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Transmission">Transmission</option>
+                                <option value="Mécanisme">Mécanisme</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex4-st4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Réseau électrique">Réseau électrique</option>
+                                <option value="Contacteur">Contacteur</option>
+                                <option value="Moteur électrique">Moteur électrique</option>
+                                <option value="Vérin">Vérin</option>
+                                <option value="Borne">Borne</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex4-fp5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                                <option value="Convertir l'énergie">Convertir l'énergie</option>
+                                <option value="Transmettre l'énergie">Transmettre l'énergie</option>
+                                <option value="Bloquer le passage">Bloquer le passage</option>
+                            </select>
+                        </td>
+                        <td>Bloquer</td>
+                        <td>
+                            <select id="ex4-bf5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Transmission">Transmission</option>
+                                <option value="Mécanisme">Mécanisme</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex4-st5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Réseau électrique">Réseau électrique</option>
+                                <option value="Contacteur">Contacteur</option>
+                                <option value="Moteur électrique">Moteur électrique</option>
+                                <option value="Vérin">Vérin</option>
+                                <option value="Borne">Borne</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Chaîne d'énergie de la borne escamotable</h3>
+            <div class="chain">
+                <div class="chain-item">Energie d'entrée</div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex4-chain1">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Alimenter">Alimenter</option>
+                        <option value="Distribuer">Distribuer</option>
+                        <option value="Convertir">Convertir</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex4-chain2">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Alimenter">Alimenter</option>
+                        <option value="Distribuer">Distribuer</option>
+                        <option value="Convertir">Convertir</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex4-chain3">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Alimenter">Alimenter</option>
+                        <option value="Distribuer">Distribuer</option>
+                        <option value="Convertir">Convertir</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex4-chain4">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Alimenter">Alimenter</option>
+                        <option value="Distribuer">Distribuer</option>
+                        <option value="Convertir">Convertir</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">Réalisation de l'action</div>
+            </div>
+        </div>
+        
+        <div class="exercise" id="ex5">
+            <h2>Exercice 5 : Scanner (4 points)</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fonction principale (À quoi sert cet objet ?)</th>
+                        <th>Fonctions techniques</th>
+                        <th>Blocs fonctionnels</th>
+                        <th>Solutions techniques</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <select id="ex5-fp1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Numériser un document">Numériser un document</option>
+                                <option value="Traiter l'image">Traiter l'image</option>
+                                <option value="Transmettre les données">Transmettre les données</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                            </select>
+                        </td>
+                        <td>Alimenter</td>
+                        <td>
+                            <select id="ex5-bf1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex5-st1">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Moteur">Moteur</option>
+                                <option value="Capteur CCD">Capteur CCD</option>
+                                <option value="Processeur">Processeur</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex5-fp2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Numériser un document">Numériser un document</option>
+                                <option value="Traiter l'image">Traiter l'image</option>
+                                <option value="Transmettre les données">Transmettre les données</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                            </select>
+                        </td>
+                        <td>Distribuer</td>
+                        <td>
+                            <select id="ex5-bf2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex5-st2">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Moteur">Moteur</option>
+                                <option value="Capteur CCD">Capteur CCD</option>
+                                <option value="Processeur">Processeur</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex5-fp3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Numériser un document">Numériser un document</option>
+                                <option value="Traiter l'image">Traiter l'image</option>
+                                <option value="Transmettre les données">Transmettre les données</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                            </select>
+                        </td>
+                        <td>Convertir</td>
+                        <td>
+                            <select id="ex5-bf3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex5-st3">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Moteur">Moteur</option>
+                                <option value="Capteur CCD">Capteur CCD</option>
+                                <option value="Processeur">Processeur</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex5-fp4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Numériser un document">Numériser un document</option>
+                                <option value="Traiter l'image">Traiter l'image</option>
+                                <option value="Transmettre les données">Transmettre les données</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                            </select>
+                        </td>
+                        <td>Transmettre</td>
+                        <td>
+                            <select id="ex5-bf4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex5-st4">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Moteur">Moteur</option>
+                                <option value="Capteur CCD">Capteur CCD</option>
+                                <option value="Processeur">Processeur</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="ex5-fp5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Numériser un document">Numériser un document</option>
+                                <option value="Traiter l'image">Traiter l'image</option>
+                                <option value="Transmettre les données">Transmettre les données</option>
+                                <option value="Alimenter en énergie">Alimenter en énergie</option>
+                                <option value="Distribuer l'énergie">Distribuer l'énergie</option>
+                            </select>
+                        </td>
+                        <td>Bloquer</td>
+                        <td>
+                            <select id="ex5-bf5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Alimentation">Alimentation</option>
+                                <option value="Distributeur">Distributeur</option>
+                                <option value="Actionneur">Actionneur</option>
+                                <option value="Capteur">Capteur</option>
+                                <option value="Unité de traitement">Unité de traitement</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="ex5-st5">
+                                <option value="">-- Choisissez --</option>
+                                <option value="Prise secteur">Prise secteur</option>
+                                <option value="Carte électronique">Carte électronique</option>
+                                <option value="Moteur">Moteur</option>
+                                <option value="Capteur CCD">Capteur CCD</option>
+                                <option value="Processeur">Processeur</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Chaîne d'information du scanner</h3>
+            <div class="chain">
+                <div class="chain-item">
+                    <select id="ex5-chain1">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Acquérir">Acquérir</option>
+                        <option value="Traiter">Traiter</option>
+                        <option value="Communiquer">Communiquer</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex5-chain2">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Acquérir">Acquérir</option>
+                        <option value="Traiter">Traiter</option>
+                        <option value="Communiquer">Communiquer</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex5-chain3">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Acquérir">Acquérir</option>
+                        <option value="Traiter">Traiter</option>
+                        <option value="Communiquer">Communiquer</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-item">
+                    <select id="ex5-chain4">
+                        <option value="">-- Choisissez --</option>
+                        <option value="Acquérir">Acquérir</option>
+                        <option value="Traiter">Traiter</option>
+                        <option value="Communiquer">Communiquer</option>
+                        <option value="Transmettre">Transmettre</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn" id="submitBtn" style="display: none;">Soumettre le contrôle</button>
+        
+        <div id="result" class="result"></div>
+        <div id="score" class="score"></div>
+        
+        <div class="reset-section" id="resetSection">
+            <h3>Réinitialisation d'évaluation</h3>
+            <p>Pour autoriser un élève à repasser l'évaluation :</p>
+            <input type="text" id="resetStudentCode" placeholder="Code de l'élève à réinitialiser">
+            <button id="resetStudentBtn">Réinitialiser cet élève</button>
+            <button id="resetAllBtn">Réinitialiser tous les élèves</button>
+            <div id="resetMessage" class="access-denied"></div>
+        </div>
+        
+        <div class="teacher-signature" id="teacherSignature">
+            Dr. A. BLORFAN - Lycée ORT 2025/2026
+        </div>
+    </div>
+
+    <!-- Overlay d'alerte anti-triche -->
+    <div id="cheatAlert" class="cheat-alert">
+        <h2>⚠️ ALERTE ANTI-TRICHE ⚠️</h2>
+        <p>Comportement suspect détecté !</p>
+        <p>Votre évaluation a été soumise automatiquement avec votre score actuel.</p>
+        <div id="cheatScore" class="warning-count"></div>
+        <p>Les tentatives de contournement des mesures de sécurité sont enregistrées.</p>
+        <p>Veuillez contacter votre enseignant pour plus d'informations.</p>
+    </div>
+
+    <!-- Message d'alerte pour l'impression -->
+    <div class="print-alert" style="display: none;">
+        <h2>IMPression BLOQUÉE</h2>
+        <p>L'impression de cette évaluation n'est pas autorisée.</p>
+        <p>Veuillez contacter votre enseignant pour obtenir une version imprimable.</p>
+    </div>
+
+    <script>
+        // État d'autorisation de l'enseignant
+        let teacherAuthorized = false;
+        let studentLoggedIn = false;
+        let currentStudent = null;
+        
+        // Variables pour la protection anti-triche
+        let cheatDetected = false;
+        let cheatWarnings = 0;
+        let focusLostCount = 0;
+        let devToolsOpen = false;
+        const MAX_FOCUS_LOSS = 3;
+        
+        // Liste des élèves avec leurs codes
+        const students = {
+            "1001": "ARFAOUI Adam",
+            "1002": "BEN_AMAR Rayan",
+            "1003": "BOUSLAH Iness",
+            "1004": "CAMPAGNE Simon",
+            "1005": "EBERLE Marie",
+            "1006": "HANOTAUX Jean",
+            "1007": "HUMILIER Etienne",
+            "1008": "LEHN Axel",
+            "1009": "LICHOLETOV Michael",
+            "1010": "NOTTALE Louis",
+            "1011": "OBERLE Alexandre",
+            "1012": "TRENDEL Paul"
+        };
+        
+        // Réponses correctes
+        const correctAnswers = {
+            ex1: {
+                fp1: "Mesurer la luminosité",
+                fp2: "Traiter l'information",
+                fp3: "Communiquer l'information",
+                fp4: "Alimenter en énergie",
+                fp5: "Éclairer l'espace",
+                bf1: "Capteur",
+                bf2: "Unité de traitement",
+                bf3: "Interface",
+                bf4: "Alimentation",
+                bf5: "Actionneur",
+                st1: "Photorésistance",
+                st2: "Carte électronique",
+                st3: "Affichage LED",
+                st4: "Prise secteur",
+                st5: "Ampoule",
+                chain1: "Acquérir",
+                chain2: "Traiter",
+                chain3: "Communiquer",
+                chain4: "Transmettre",
+                chain5: "Ordre à la chaîne d'énergie"
+            },
+            ex2: {
+                fp1: "Mesurer la température",
+                fp2: "Traiter l'information",
+                fp3: "Communiquer l'information",
+                fp4: "Alimenter en énergie",
+                fp5: "Chauffer une pièce",
+                bf1: "Capteur",
+                bf2: "Unité de traitement",
+                bf3: "Interface",
+                bf4: "Alimentation",
+                bf5: "Actionneur",
+                st1: "Thermomètre",
+                st2: "Carte électronique",
+                st3: "Affichage",
+                st4: "Prise secteur",
+                st5: "Résistance chauffante",
+                chain1: "Acquérir",
+                chain2: "Traiter",
+                chain3: "Communiquer",
+                chain4: "Transmettre",
+                chain5: "Ordre à la chaîne d'énergie"
+            },
+            ex3: {
+                fp1: "Alimenter en énergie",
+                fp2: "Distribuer l'énergie",
+                fp3: "Convertir l'énergie",
+                fp4: "Transmettre l'énergie",
+                fp5: "Obscurcir la pièce",
+                bf1: "Alimentation",
+                bf2: "Distributeur",
+                bf3: "Actionneur",
+                bf4: "Transmission",
+                bf5: "Mécanisme",
+                st1: "Prise secteur",
+                st2: "Contacteur",
+                st3: "Moteur électrique",
+                st4: "Engrenages",
+                st5: "Volet",
+                chain1: "Alimenter",
+                chain2: "Distribuer",
+                chain3: "Convertir",
+                chain4: "Transmettre"
+            },
+            ex4: {
+                fp1: "Alimenter en énergie",
+                fp2: "Distribuer l'énergie",
+                fp3: "Convertir l'énergie",
+                fp4: "Transmettre l'énergie",
+                fp5: "Bloquer le passage",
+                bf1: "Alimentation",
+                bf2: "Distributeur",
+                bf3: "Actionneur",
+                bf4: "Transmission",
+                bf5: "Mécanisme",
+                st1: "Réseau électrique",
+                st2: "Contacteur",
+                st3: "Moteur électrique",
+                st4: "Vérin",
+                st5: "Borne",
+                chain1: "Alimenter",
+                chain2: "Distribuer",
+                chain3: "Convertir",
+                chain4: "Transmettre"
+            },
+            ex5: {
+                fp1: "Alimenter en énergie",
+                fp2: "Distribuer l'énergie",
+                fp3: "Convertir l'énergie",
+                fp4: "Transmettre l'énergie",
+                fp5: "Numériser un document",
+                bf1: "Alimentation",
+                bf2: "Distributeur",
+                bf3: "Actionneur",
+                bf4: "Transmission",
+                bf5: "Capteur",
+                st1: "Prise secteur",
+                st2: "Carte électronique",
+                st3: "Moteur",
+                st4: "Interface USB",
+                st5: "Capteur CCD",
+                chain1: "Acquérir",
+                chain2: "Traiter",
+                chain3: "Communiquer",
+                chain4: "Transmettre"
+            }
+        };
+        
+        // Éléments DOM
+        const loginSection = document.getElementById('loginSection');
+        const studentCodeInput = document.getElementById('studentCodeInput');
+        const studentLoginBtn = document.getElementById('studentLoginBtn');
+        const studentLoginMessage = document.getElementById('studentLoginMessage');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        const teacherPassword = document.getElementById('teacherPassword');
+        const teacherLoginBtn = document.getElementById('teacherLoginBtn');
+        const teacherAccessMessage = document.getElementById('teacherAccessMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        const resultDiv = document.getElementById('result');
+        const scoreDiv = document.getElementById('score');
+        const teacherSignature = document.getElementById('teacherSignature');
+        const exercises = document.querySelectorAll('.exercise');
+        const alreadySubmitted = document.getElementById('alreadySubmitted');
+        const previousScore = document.getElementById('previousScore');
+        const resetSection = document.getElementById('resetSection');
+        const resetStudentCode = document.getElementById('resetStudentCode');
+        const resetStudentBtn = document.getElementById('resetStudentBtn');
+        const resetAllBtn = document.getElementById('resetAllBtn');
+        const resetMessage = document.getElementById('resetMessage');
+        const cheatAlert = document.getElementById('cheatAlert');
+        const cheatScore = document.getElementById('cheatScore');
+
+        // ===========================================
+        // FONCTIONS DE PROTECTION ANTI-TRICHE
+        // ===========================================
+
+        // Désactivation du clic droit
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            if (studentLoggedIn && !teacherAuthorized) {
+                recordCheatAttempt('Clic droit détecté');
+            }
+        });
+
+        // Empêcher la sélection de texte
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+            if (studentLoggedIn && !teacherAuthorized) {
+                recordCheatAttempt('Sélection de texte détectée');
+            }
+        });
+
+        // Empêcher le glisser-déposer
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+        });
+
+        // Blocage des raccourcis clavier
+        document.addEventListener('keydown', function(e) {
+            // Empêcher F12 (DevTools)
+            if (e.key === 'F12') {
+                e.preventDefault();
+                recordCheatAttempt('Touche F12 pressée');
+                return false;
+            }
+            
+            // Empêcher Ctrl+Shift+I (DevTools)
+            if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+                e.preventDefault();
+                recordCheatAttempt('Raccourci Ctrl+Shift+I détecté');
+                return false;
+            }
+            
+            // Empêcher Ctrl+Shift+J (Console)
+            if (e.ctrlKey && e.shiftKey && e.key === 'J') {
+                e.preventDefault();
+                recordCheatAttempt('Raccourci Ctrl+Shift+J détecté');
+                return false;
+            }
+            
+            // Empêcher Ctrl+Shift+C (Inspecteur)
+            if (e.ctrlKey && e.shiftKey && e.key === 'C') {
+                e.preventDefault();
+                recordCheatAttempt('Raccourci Ctrl+Shift+C détecté');
+                return false;
+            }
+            
+            // Empêcher Ctrl+U (Code source)
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                recordCheatAttempt('Raccourci Ctrl+U détecté');
+                return false;
+            }
+            
+            // Empêcher Ctrl+S (Sauvegarde)
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                recordCheatAttempt('Raccourci Ctrl+S détecté');
+                return false;
+            }
+            
+            // Empêcher Ctrl+P (Impression)
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                recordCheatAttempt('Raccourci Ctrl+P détecté');
+                showPrintAlert();
+                return false;
+            }
+            
+            // Empêcher PrintScreen
+            if (e.key === 'PrintScreen') {
+                e.preventDefault();
+                recordCheatAttempt('Touche PrintScreen pressée');
+                return false;
+            }
+        });
+
+        // Détection de changement d'onglet/fenêtre
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden && studentLoggedIn && !teacherAuthorized) {
+                focusLostCount++;
+                if (focusLostCount <= MAX_FOCUS_LOSS) {
+                    alert(`ATTENTION: Vous avez changé d'onglet/fenêtre (${focusLostCount}/${MAX_FOCUS_LOSS}). Au prochain changement, votre évaluation sera soumise automatiquement.`);
+                } else {
+                    recordCheatAttempt('Changement d\'onglet/fenêtre excessif');
+                    forceSubmit();
+                }
+            }
+        });
+
+        // Détection des outils de développement
+        function detectDevTools() {
+            const widthThreshold = window.outerWidth - window.innerWidth > 160;
+            const heightThreshold = window.outerHeight - window.innerHeight > 160;
+            
+            if (widthThreshold || heightThreshold) {
+                if (!devToolsOpen && studentLoggedIn && !teacherAuthorized) {
+                    devToolsOpen = true;
+                    recordCheatAttempt('Outils de développement détectés');
+                }
+            } else {
+                devToolsOpen = false;
+            }
+        }
+
+        // Surveillance périodique des DevTools
+        setInterval(detectDevTools, 1000);
+
+        // Protection contre l'impression
+        function showPrintAlert() {
+            const printAlert = document.querySelector('.print-alert');
+            printAlert.style.display = 'block';
+            setTimeout(() => {
+                printAlert.style.display = 'none';
+            }, 3000);
+        }
+
+        window.addEventListener('beforeprint', function(e) {
+            e.preventDefault();
+            showPrintAlert();
+            return false;
+        });
+
+        // Enregistrement des tentatives de triche
+        function recordCheatAttempt(reason) {
+            if (cheatDetected) return;
+            
+            cheatWarnings++;
+            console.warn(`Tentative de triche détectée: ${reason} (${cheatWarnings}/3)`);
+            
+            if (cheatWarnings >= 3) {
+                cheatDetected = true;
+                forceSubmit();
+            }
+        }
+
+        // Soumission forcée en cas de triche
+        function forceSubmit() {
+            if (!studentLoggedIn || cheatDetected) return;
+            
+            cheatDetected = true;
+            
+            // Calculer le score actuel
+            const studentAnswers = collectStudentAnswers();
+            let totalScore = 0;
+            let maxScore = 20;
+            
+            for (let exNum = 1; exNum <= 5; exNum++) {
+                const exKey = `ex${exNum}`;
+                let exScore = 0;
+                let totalQuestions = 0;
+                
+                for (let key in correctAnswers[exKey]) {
+                    totalQuestions++;
+                    const userAnswer = studentAnswers[exKey][key];
+                    const correctAnswer = correctAnswers[exKey][key];
+                    
+                    if (userAnswer === correctAnswer) {
+                        exScore++;
+                    }
+                }
+                
+                const exFinalScore = (exScore / totalQuestions) * 4;
+                totalScore += exFinalScore;
+            }
+            
+            // Sauvegarder le résultat avec marqueur de triche
+            saveStudentResult(currentStudent.code, currentStudent.name, totalScore, studentAnswers, true);
+            
+            // Afficher l'alerte
+            cheatScore.textContent = `Score enregistré: ${totalScore.toFixed(1)}/${maxScore}`;
+            cheatAlert.style.display = 'flex';
+            
+            // Désactiver l'interface
+            exercises.forEach(ex => {
+                const selects = ex.querySelectorAll('select');
+                selects.forEach(select => {
+                    select.disabled = true;
+                });
+            });
+            submitBtn.disabled = true;
+        }
+
+        // ===========================================
+        // FONCTIONS ORIGINALES (AVEC MODIFICATIONS)
+        // ===========================================
+
+        // Fonctions de gestion du stockage local
+        function getStoredResults() {
+            const stored = localStorage.getItem('evaluationResults');
+            return stored ? JSON.parse(stored) : {};
+        }
+        
+        function saveStudentResult(studentCode, studentName, score, answers, cheat = false) {
+            const results = getStoredResults();
+            results[studentCode] = {
+                name: studentName,
+                score: score,
+                answers: answers,
+                date: new Date().toISOString(),
+                cheatDetected: cheat || false,
+                cheatWarnings: cheat ? cheatWarnings : 0,
+                focusLostCount: focusLostCount
+            };
+            localStorage.setItem('evaluationResults', JSON.stringify(results));
+        }
+        
+        function hasStudentSubmitted(studentCode) {
+            const results = getStoredResults();
+            return results.hasOwnProperty(studentCode);
+        }
+        
+        function getStudentResult(studentCode) {
+            const results = getStoredResults();
+            return results[studentCode];
+        }
+        
+        function resetStudentSubmission(studentCode) {
+            const results = getStoredResults();
+            delete results[studentCode];
+            localStorage.setItem('evaluationResults', JSON.stringify(results));
+            return true;
+        }
+        
+        function resetAllSubmissions() {
+            localStorage.removeItem('evaluationResults');
+            return true;
+        }
+        
+        // Collecte toutes les réponses de l'élève
+        function collectStudentAnswers() {
+            const answers = {};
+            
+            for (let exNum = 1; exNum <= 5; exNum++) {
+                const exKey = `ex${exNum}`;
+                answers[exKey] = {};
+                
+                for (let key in correctAnswers[exKey]) {
+                    const element = document.getElementById(`${exKey}-${key}`);
+                    if (element) {
+                        answers[exKey][key] = element.value;
+                    }
+                }
+            }
+            
+            return answers;
+        }
+        
+        // Événements
+        studentLoginBtn.addEventListener('click', function() {
+            const code = studentCodeInput.value.trim();
+            
+            if (students[code]) {
+                // Vérifier si l'élève a déjà soumis
+                if (hasStudentSubmitted(code)) {
+                    const previousResult = getStudentResult(code);
+                    studentLoggedIn = true;
+                    currentStudent = { code: code, name: students[code] };
+                    
+                    // Afficher le message d'évaluation déjà soumise
+                    alreadySubmitted.style.display = 'block';
+                    previousScore.innerHTML = `<p><strong>Score précédent : ${previousResult.score.toFixed(1)}/20</strong></p>`;
+                    if (previousResult.cheatDetected) {
+                        previousScore.innerHTML += `<p style="color: #e74c3c;">⚠️ Tentative de triche détectée lors de cette évaluation</p>`;
+                    }
+                    
+                    // Cacher la section de login
+                    loginSection.style.display = 'none';
+                    
+                    // Afficher les exercices mais les désactiver
+                    exercises.forEach(ex => {
+                        ex.style.display = 'block';
+                        // Désactiver tous les selects
+                        const selects = ex.querySelectorAll('select');
+                        selects.forEach(select => {
+                            select.disabled = true;
+                        });
+                    });
+                    
+                    // Charger les réponses précédentes
+                    const previousAnswers = previousResult.answers;
+                    for (let exKey in previousAnswers) {
+                        for (let answerKey in previousAnswers[exKey]) {
+                            const element = document.getElementById(`${exKey}-${answerKey}`);
+                            if (element) {
+                                element.value = previousAnswers[exKey][answerKey];
+                            }
+                        }
+                    }
+                    
+                    // Cacher le bouton de soumission
+                    submitBtn.style.display = 'none';
+                    
+                    // Afficher la signature
+                    teacherSignature.style.display = 'block';
+                    
+                    studentLoginMessage.textContent = '';
+                } else {
+                    studentLoggedIn = true;
+                    currentStudent = { code: code, name: students[code] };
+                    
+                    // Réinitialiser les compteurs anti-triche
+                    cheatDetected = false;
+                    cheatWarnings = 0;
+                    focusLostCount = 0;
+                    devToolsOpen = false;
+                    
+                    // Afficher le message de bienvenue
+                    welcomeMessage.textContent = `Bienvenue ${students[code]} ! Vous pouvez maintenant compléter le contrôle.`;
+                    welcomeMessage.style.display = 'block';
+                    
+                    // Cacher la section de login
+                    loginSection.style.display = 'none';
+                    
+                    // Afficher les exercices
+                    exercises.forEach(ex => ex.style.display = 'block');
+                    
+                    // Afficher le bouton de soumission
+                    submitBtn.style.display = 'block';
+                    
+                    // Afficher la signature
+                    teacherSignature.style.display = 'block';
+                    
+                    studentLoginMessage.textContent = '';
+                }
+            } else {
+                studentLoginMessage.textContent = 'Code incorrect. Veuillez réessayer.';
+            }
+        });
+        
+        // Permettre la connexion avec la touche Entrée
+        studentCodeInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                studentLoginBtn.click();
+            }
+        });
+        
+        teacherLoginBtn.addEventListener('click', function() {
+            if (teacherPassword.value === '15101971') {
+                teacherAuthorized = true;
+                teacherAccessMessage.textContent = 'Accès enseignant autorisé';
+                teacherAccessMessage.style.color = '#27ae60';
+                resetSection.style.display = 'block';
+                
+                // Désactiver les protections anti-triche pour l'enseignant
+                cheatDetected = false;
+            } else {
+                teacherAuthorized = false;
+                teacherAccessMessage.textContent = 'Mot de passe incorrect';
+                teacherAccessMessage.style.color = '#e74c3c';
+                resetSection.style.display = 'none';
+            }
+        });
+        
+        submitBtn.addEventListener('click', function() {
+            if (!studentLoggedIn) {
+                resultDiv.innerHTML = `
+                    <h3>Accès refusé</h3>
+                    <p>Vous devez d'abord vous identifier pour accéder au contrôle.</p>
+                `;
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result incorrect';
+                return;
+            }
+            
+            let totalScore = 0;
+            let maxScore = 20; // 5 exercices × 4 points
+            
+            // Collecter les réponses de l'élève
+            const studentAnswers = collectStudentAnswers();
+            
+            // Vérification de tous les exercices
+            for (let exNum = 1; exNum <= 5; exNum++) {
+                const exKey = `ex${exNum}`;
+                let exScore = 0;
+                let totalQuestions = 0;
+                
+                for (let key in correctAnswers[exKey]) {
+                    totalQuestions++;
+                    const userAnswer = studentAnswers[exKey][key];
+                    const correctAnswer = correctAnswers[exKey][key];
+                    
+                    if (userAnswer === correctAnswer) {
+                        exScore++;
+                        document.getElementById(`${exKey}-${key}`).style.backgroundColor = "#d4edda";
+                    } else {
+                        document.getElementById(`${exKey}-${key}`).style.backgroundColor = "#f8d7da";
+                    }
+                }
+                
+                // Calcul du score pour l'exercice (sur 4 points)
+                const exFinalScore = (exScore / totalQuestions) * 4;
+                totalScore += exFinalScore;
+            }
+            
+            // Sauvegarder le résultat de l'élève
+            saveStudentResult(currentStudent.code, currentStudent.name, totalScore, studentAnswers, cheatDetected);
+            
+            // Désactiver le bouton de soumission
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Évaluation soumise";
+            
+            // Désactiver tous les selects
+            exercises.forEach(ex => {
+                const selects = ex.querySelectorAll('select');
+                selects.forEach(select => {
+                    select.disabled = true;
+                });
+            });
+            
+            // Affichage des résultats
+            let resultHTML = `
+                <h3>Résultats pour ${currentStudent.name}</h3>
+                <p>Vos réponses ont été enregistrées. Vous ne pouvez pas repasser cette évaluation sans autorisation de l'enseignant.</p>
+                <p>Les réponses correctes sont affichées en vert, les incorrectes en rouge.</p>
+            `;
+            
+            if (cheatDetected) {
+                resultHTML += `<p style="color: #e74c3c; font-weight: bold;">⚠️ Votre évaluation a été marquée pour tentative de triche.</p>`;
+            }
+            
+            resultDiv.innerHTML = resultHTML;
+            
+            scoreDiv.innerHTML = `
+                <h3>Score total : ${totalScore.toFixed(1)} / ${maxScore}</h3>
+            `;
+            
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result correct';
+        });
+        
+        // Gestion de la réinitialisation par l'enseignant
+        resetStudentBtn.addEventListener('click', function() {
+            if (!teacherAuthorized) {
+                resetMessage.textContent = 'Accès enseignant requis';
+                return;
+            }
+            
+            const codeToReset = resetStudentCode.value.trim();
+            if (students[codeToReset]) {
+                if (resetStudentSubmission(codeToReset)) {
+                    resetMessage.textContent = `Évaluation de ${students[codeToReset]} réinitialisée avec succès`;
+                    resetMessage.style.color = '#27ae60';
+                } else {
+                    resetMessage.textContent = 'Erreur lors de la réinitialisation';
+                    resetMessage.style.color = '#e74c3c';
+                }
+            } else {
+                resetMessage.textContent = 'Code élève invalide';
+                resetMessage.style.color = '#e74c3c';
+            }
+        });
+        
+        resetAllBtn.addEventListener('click', function() {
+            if (!teacherAuthorized) {
+                resetMessage.textContent = 'Accès enseignant requis';
+                return;
+            }
+            
+            if (confirm('Êtes-vous sûr de vouloir réinitialiser toutes les évaluations ? Cette action est irréversible.')) {
+                if (resetAllSubmissions()) {
+                    resetMessage.textContent = 'Toutes les évaluations ont été réinitialisées';
+                    resetMessage.style.color = '#27ae60';
+                } else {
+                    resetMessage.textContent = 'Erreur lors de la réinitialisation';
+                    resetMessage.style.color = '#e74c3c';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
